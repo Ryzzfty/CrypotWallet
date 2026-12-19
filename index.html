@@ -10,15 +10,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="format-detection" content="telephone=no">
 <title>CryptoWallet - Digital Wallet</title>
-<!-- === FAVICON === -->
-<link rel="icon" type="image/png" href="logo.png">
-<link rel="shortcut icon" href="logo.png">
-
-<!-- === APPLE TOUCH ICON (untuk Add to Home Screen) === -->
-<link rel="apple-touch-icon" href="logo.png">
-
-<!-- === PWA MANIFEST (optional) === -->
-<link rel="manifest" href="manifest.json">
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -150,13 +141,6 @@ button, .qa-btn, .nav-item, .card-action, .icon-btn{
 .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
 
 .auth-footer{text-align:center;padding:0 32px 32px;font-size:11px;color:var(--text-3);line-height:1.6;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
-
-.demo-box{background:linear-gradient(135deg,#1a1a1a,#222);border:1px solid #333;border-radius:16px;padding:16px;margin-top:16px;font-size:13px;position:relative;overflow:hidden}
-.demo-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#555,transparent)}
-.demo-box-title{font-weight:700;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.5px}
-.demo-box-creds{font-family:'Space Grotesk',monospace;font-size:12px;color:#a0a0a0;line-height:1.9}
-.demo-box-btn{width:100%;margin-top:12px;padding:12px;border-radius:10px;border:none;background:#fff;color:#000;font-weight:700;font-size:13px;cursor:pointer;transition:transform .2s;-webkit-appearance:none;appearance:none}
-.demo-box-btn:active{transform:scale(.98)}
 
 /* ============ APP ============ */
 #app{min-height:100vh;min-height:100dvh;background:var(--bg);display:none;flex-direction:column;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
@@ -472,7 +456,7 @@ body.keyboard-open .bottom-nav{transform:translateY(100%)}
       <div class="field">
         <label class="field-label">Email</label>
         <span class="field-icon">📧</span>
-        <input class="field-input" type="email" id="loginEmail" placeholder="crypto@wallet.demo" autocomplete="email" autocapitalize="off" spellcheck="false"/>
+        <input class="field-input" type="email" id="loginEmail" placeholder="nama@email.com" autocomplete="email" autocapitalize="off" spellcheck="false"/>
       </div>
       <div class="field">
         <label class="field-label">Password</label>
@@ -480,15 +464,6 @@ body.keyboard-open .bottom-nav{transform:translateY(100%)}
         <input class="field-input" type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password"/>
       </div>
       <button class="field-btn primary" onclick="login()">Log Masuk →</button>
-      <div class="divider">ATAU</div>
-      <div class="demo-box">
-        <div class="demo-box-title">⚡ DEMO ACCOUNT</div>
-        <div class="demo-box-creds">
-          📧 crypto@wallet.demo<br>
-          🔒 demo123
-        </div>
-        <button class="demo-box-btn" onclick="loginDemo()">Login Demo →</button>
-      </div>
     </div>
     <div id="registerForm" class="hidden">
       <div class="field">
@@ -513,8 +488,8 @@ body.keyboard-open .bottom-nav{transform:translateY(100%)}
       </div>
       <button class="field-btn primary" onclick="register()">Cipta Akaun →</button>
       <div class="alert info" style="margin-top:16px">
-        <span>🎁</span>
-        <div>Dapat <b>RM1000 welcome bonus</b> + free digital card bila daftar!</div>
+        <span>💳</span>
+        <div>Akaun anda akan dilengkapi dengan <b>digital card</b> percuma!</div>
       </div>
     </div>
   </div>
@@ -894,15 +869,15 @@ body.keyboard-open .bottom-nav{transform:translateY(100%)}
         <div class="modal-icon">💰</div>
         <div>
           <div class="modal-title">Top Up</div>
-          <div class="modal-subtitle">Add balance (demo)</div>
+          <div class="modal-subtitle">Add balance</div>
         </div>
       </div>
       <button class="modal-close" onclick="closeModals()">✕</button>
     </div>
     <div id="topupMsg"></div>
     <div class="alert info">
-      <span>ℹ️</span>
-      <div>Demo only — no real payment. Production requires FPX/DuitNow.</div>
+      <span>💳</span>
+      <div>Pilih kaedah pembayaran anda</div>
     </div>
     <div class="field">
       <label class="field-label">Amount</label>
@@ -980,7 +955,7 @@ body.keyboard-open .bottom-nav{transform:translateY(100%)}
 
 <script>
 // =============================================================
-// CRYPTOWALLET - PHONE-OPTIMIZED VERSION
+// CRYPTOWALLET - FULL VERSION (Comma formatting + No demo)
 // =============================================================
 
 // === GLOBAL ERROR SAFEGUARD ===
@@ -998,7 +973,6 @@ const ONBOARD_KEY = 'cryptowallet_onboarded';
 const THEME_KEY = 'cryptowallet_theme';
 const COLOR_KEY = 'cryptowallet_color';
 
-// === STATE (SEMUA DIDEKLARASI SEKALI SAHAJA) ===
 let scanStream = null;
 let currentQRToken = null;
 let scanLoopRunning = false;
@@ -1006,12 +980,10 @@ let balanceHidden = false;
 let selectedCardType = 'black';
 let currentSlide = 0;
 
-// === DEVICE DETECTION ===
 const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
 const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 console.log('📱 Device:', isMobile ? 'Mobile' : 'Desktop', isIOS ? '(iOS)' : '');
 
-// === HAPTIC FEEDBACK ===
 function vibrate(pattern = 10) {
   if ('vibrate' in navigator) {
     try { navigator.vibrate(pattern); } catch(e) {}
@@ -1053,7 +1025,15 @@ function simpleHash(str) {
   for (let i = 0; i < str.length; i++) { h = ((h << 5) - h) + str.charCodeAt(i); h = h & h; }
   return 'h_' + Math.abs(h).toString(36) + '_' + str.length;
 }
-function fmtRM(n) { return 'RM ' + Number(n).toFixed(2); }
+
+// === FORMAT RM DENGAN COMMA ===
+function fmtRM(n) {
+  return 'RM ' + Number(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
 function setAmount(id, val) { document.getElementById(id).value = val; vibrate(5); }
 function toast(text) {
   const t = document.createElement('div'); t.className = 'toast'; t.textContent = text;
@@ -1192,7 +1172,7 @@ function register() {
   const user = {
     id: db.next_user_id++, full_name: name, email, phone,
     password_hash: simpleHash(password), account_number: acc,
-    balance: 1000, created_at: new Date().toISOString(),
+    balance: 0, created_at: new Date().toISOString(),
   };
   db.users.push(user);
   saveDB(db);
@@ -1200,7 +1180,7 @@ function register() {
   createDefaultCard(user.id, 'black');
 
   confetti();
-  msg.innerHTML = `<div class="alert success"><span>🎉</span><div>Account created!<br><b>Account: ${acc}</b><br>Bonus: RM1000 + Free Card</div></div>`;
+  msg.innerHTML = `<div class="alert success"><span>🎉</span><div>Account created!<br><b>Account: ${acc}</b><br>Free digital card included</div></div>`;
   setTimeout(() => {
     setSession(user.id);
     showApp();
@@ -1224,38 +1204,6 @@ function login() {
   setSession(user.id);
   showApp();
   confetti();
-}
-
-function loginDemo() {
-  const db = loadDB();
-  const demos = [
-    { name: 'Ahmad Ali', email: 'crypto@wallet.demo', phone: '0123456789', password: 'demo123' },
-    { name: 'Siti Nurhaliza', email: 'siti@wallet.demo', phone: '0123456788', password: 'demo123' },
-  ];
-  for (const d of demos) {
-    if (db.users.some(u => u.email === d.email)) continue;
-    let acc;
-    do { acc = genAccountNumber(); } while (db.users.some(u => u.account_number === acc));
-    const user = {
-      id: db.next_user_id++, full_name: d.name, email: d.email, phone: d.phone,
-      password_hash: simpleHash(d.password), account_number: acc,
-      balance: 1000, created_at: new Date().toISOString(),
-    };
-    db.users.push(user);
-  }
-  saveDB(db);
-  for (const d of demos) {
-    const u = loadDB().users.find(x => x.email === d.email);
-    if (u && !loadDB().cards.some(c => c.user_id === u.id)) {
-      createDefaultCard(u.id, 'black');
-    }
-  }
-  const ahmad = loadDB().users.find(u => u.email === 'crypto@wallet.demo');
-  if (ahmad) {
-    setSession(ahmad.id);
-    showApp();
-    confetti();
-  }
 }
 
 function logout() {
@@ -1596,7 +1544,9 @@ function renderStats() {
   document.getElementById('statOut').textContent = fmtRM(totalOut);
 
   const totalSpent = transferTotal + qrTotal + otherTotal;
-  document.getElementById('pieTotal').textContent = 'RM ' + Math.round(totalSpent);
+  document.getElementById('pieTotal').textContent = totalSpent >= 1000 
+    ? 'RM ' + Math.round(totalSpent).toLocaleString('en-US')
+    : 'RM ' + Math.round(totalSpent);
   document.getElementById('legendTransfer').textContent = fmtRM(transferTotal);
   document.getElementById('legendQR').textContent = fmtRM(qrTotal);
   document.getElementById('legendOther').textContent = fmtRM(otherTotal);
@@ -1624,7 +1574,7 @@ function renderStats() {
   const max = Math.max(...days.map(d => d.sum), 1);
   document.getElementById('barChart').innerHTML = days.map(d => `
     <div class="bar-col">
-      ${d.sum > 0 ? `<div class="bar-value">${Math.round(d.sum)}</div>` : ''}
+      ${d.sum > 0 ? `<div class="bar-value">${Math.round(d.sum).toLocaleString('en-US')}</div>` : ''}
       <div class="bar ${d.sum === max && d.sum > 0 ? 'max' : ''}" style="height:${(d.sum / max) * 100}%"></div>
       <div class="bar-label">${d.label}</div>
     </div>
@@ -1777,7 +1727,7 @@ function doTopup() {
   db.transactions.push({
     id: db.next_txn_id++, reference: genReference(),
     sender_id: user.id, receiver_id: user.id, amount,
-    type: 'topup', description: 'Demo top up',
+    type: 'topup', description: 'Top Up',
     status: 'completed', created_at: new Date().toISOString(),
   });
   saveDB(db); confetti();
@@ -1833,7 +1783,6 @@ function startScan() {
     msg.innerHTML = '<div class="alert error"><span>📷</span><div>Camera not supported. Use manual token.</div></div>'; return;
   }
 
-  // Check HTTPS
   if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
     msg.innerHTML = '<div class="alert error"><span>🔒</span><div>Camera requires HTTPS. Use manual token or serve via HTTPS.</div></div>';
     return;
@@ -1841,7 +1790,6 @@ function startScan() {
 
   msg.innerHTML = '<div class="alert info"><span>📷</span><div>Starting camera...</div></div>';
 
-  // Camera with fallback (ideal facingMode)
   const constraints = {
     video: {
       facingMode: { ideal: 'environment' },
@@ -1981,7 +1929,7 @@ document.querySelectorAll('.modal').forEach(m => {
 document.getElementById('loginPassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
 document.getElementById('regPassword')?.addEventListener('keydown', e => { if (e.key === 'Enter') register(); });
 
-// Keyboard handling (visualViewport API)
+// Keyboard handling
 if (window.visualViewport) {
   const handleResize = () => {
     const keyboardHeight = window.innerHeight - window.visualViewport.height;
@@ -1999,7 +1947,7 @@ document.addEventListener('touchend', e => {
   lastTouchEnd = now;
 }, { passive: false });
 
-// Fallback: kalau initApp tak jalan dalam 3 saat, paksa hide splash
+// Fallback splash hide
 setTimeout(() => {
   const splash = document.getElementById('splash');
   if (splash && !splash.classList.contains('hide')) {
